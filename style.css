@@ -1,0 +1,197 @@
+/* ---------- Base ---------- */
+:root {
+  --navy: #172554;
+  --blue: #2563eb;
+  --blue-light: #dbeafe;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --page: #f4f7fc;
+  --white: #fff;
+  --border: #e2e8f0;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--blue); }
+button, input, textarea { font: inherit; }
+.container { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
+
+/* ---------- Site navigation ---------- */
+.site-header { background: var(--navy); color: var(--white); }
+.nav-wrap {
+  min-height: 72px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.brand { color: var(--white); text-decoration: none; font-size: 1.2rem; font-weight: 700; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.nav-links a { color: #eaf1ff; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: #93c5fd; }
+.menu-toggle {
+  display: none;
+  border: 1px solid rgba(255,255,255,.5);
+  background: transparent;
+  color: white;
+  padding: 7px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* ---------- Main content ---------- */
+main.container, .welcome-hero .container { margin-top: 38px; margin-bottom: 38px; }
+.content, .resume-paper {
+  background: var(--white);
+  padding: clamp(22px, 4vw, 48px);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.page-intro { margin-bottom: 28px; }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+.page-intro h1 { font-size: clamp(2rem, 4vw, 2.7rem); margin: 0 0 8px; }
+.page-intro p, .muted { color: var(--muted); }
+section { margin-bottom: 28px; }
+section h2 { font-size: 1.35rem; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--blue); }
+p { margin: 0 0 12px; }
+.lead { font-size: 1.25rem; color: var(--blue); font-weight: 600; }
+
+/* ---------- Home ---------- */
+.welcome-hero { display: grid; min-height: calc(100vh - 142px); align-items: center; }
+.welcome-hero .container { width: min(1000px, calc(100% - 40px)); }
+.hero-grid { display: grid; grid-template-columns: 1fr; }
+.hero-copy { max-width: 760px; margin: auto; text-align: center; }
+.hero-copy h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 12px; }
+.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 20px;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.btn:hover { background: var(--navy); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+.btn-outline:hover { color: white; }
+
+/* ---------- Education table ---------- */
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+th, td { text-align: left; padding: 13px 14px; border: 1px solid var(--border); }
+th { background: #eff6ff; color: var(--navy); }
+td { background: white; }
+
+/* ---------- Skills ---------- */
+.skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.skill-group { margin: 0; padding: 20px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; }
+.skill-group h2 { font-size: 1.15rem; border: 0; margin-bottom: 10px; padding: 0; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 9px; list-style: none; padding: 0; margin: 0; }
+.skill-list li { background: var(--blue-light); color: #1e40af; padding: 6px 12px; border-radius: 20px; font-size: .92rem; }
+
+/* ---------- Projects ---------- */
+.project { padding: 22px; background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 9px; }
+.project h2 { border: 0; padding: 0; margin-bottom: 12px; }
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 30px; align-items: start; }
+.contact-list { margin: 0; }
+.contact-list > div { padding: 13px 0; border-bottom: 1px solid var(--border); }
+.contact-list dt { color: var(--muted); font-size: .88rem; font-weight: 700; }
+.contact-list dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.contact-form { padding: 22px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; }
+.contact-form h2 { margin-top: 0; }
+.form-row { display: grid; gap: 6px; margin-bottom: 14px; }
+.form-row label { font-weight: 700; }
+.form-row input, .form-row textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; background: white; }
+.form-row textarea { min-height: 120px; resize: vertical; }
+.form-message { margin-top: 12px; color: #b91c1c; }
+.form-message.success { color: #15803d; }
+.form-note { color: var(--muted); font-size: .85rem; margin-top: 12px; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--navy); color: #dbeafe; }
+.footer-inner { display: flex; justify-content: space-between; gap: 15px; padding: 18px 0; font-size: .9rem; }
+
+/* ---------- Resume ---------- */
+.resume-paper { max-width: 900px; margin: 35px auto; }
+.resume-heading { text-align: center; padding-bottom: 18px; border-bottom: 2px solid var(--navy); margin-bottom: 25px; }
+.resume-heading h1 { margin: 0 0 5px; font-size: 2.2rem; }
+.resume-heading h3 { margin: 0 0 8px; color: var(--blue); font-size: 1.15rem; }
+.resume-heading p { margin: 3px 0; }
+.resume-section { margin-bottom: 20px; }
+.resume-section h2 { font-size: 1.15rem; text-transform: uppercase; }
+.resume-section h3 { font-size: 1rem; margin: 8px 0 4px; }
+.download-area { text-align: center; margin: 0 auto 35px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .menu-toggle { display: inline-block; }
+  .nav-wrap { flex-wrap: wrap; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 12px; padding: 10px 0 5px; }
+  .nav-links.open { display: flex; }
+  .skill-groups, .contact-grid { grid-template-columns: 1fr; }
+  .welcome-hero { min-height: calc(100vh - 130px); }
+}
+@media (max-width: 480px) {
+  .container { width: min(100% - 28px, 1100px); }
+  .content, .resume-paper { padding: 20px; }
+  .hero-actions { align-items: center; flex-direction: column; }
+  .hero-actions .btn { width: min(100%, 260px); }
+  .footer-inner { flex-direction: column; gap: 3px; }
+}
+
+/* ---------- Print / Save as PDF ---------- */
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body { background: white; color: #111827; font-size: 11pt; }
+  .site-header, .footer, .download-area, .menu-toggle { display: none !important; }
+  .resume-paper { width: 100%; max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .resume-section { break-inside: avoid; margin-bottom: 14px; }
+  .resume-section h2 { color: #111827; border-bottom-color: #333; }
+  a { color: inherit; text-decoration: none; }
+}
+
+
+/* Hide optional profile fields when no value is configured. */
+[hidden] { display: none !important; }
+
+
+/* ---------- Biodata ---------- */
+.biodata-paper { max-width: 900px; margin: 38px auto; }
+.biodata-list { margin: 0; }
+.biodata-list > div {
+  display: grid;
+  grid-template-columns: minmax(150px,  .35fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.biodata-list dt { color: var(--muted); font-weight: 700; }
+.biodata-list dd { margin: 0; overflow-wrap: anywhere; }
+.biodata-note { margin-top: 22px; color: var(--muted); font-size: .92rem; }
+@media (max-width: 520px) {
+  .biodata-list > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  .biodata-paper { max-width: none; margin: 0; }
+}

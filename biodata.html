@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal biodata">
+  <title>Biodata | Monika N</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./profile.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span data-profile="name">Monika N</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <div class="nav-links" id="primary-nav">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html" aria-current="page">Biodata</a>
+        <a href="education.html">Education</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article class="content biodata-paper">
+      <header class="page-intro">
+        <h1>Personal Biodata</h1>
+        <p>Personal and contact information</p>
+      </header>
+
+      <section class="biodata-profile">
+        <h2>Personal Details</h2>
+        <dl class="biodata-list">
+          <div><dt>Name</dt><dd data-profile="name">Monika N</dd></div>
+          <div><dt>Date of Birth</dt><dd data-profile="dateOfBirth" data-hide-empty></dd></div>
+          <div><dt>Gender</dt><dd data-profile="gender" data-hide-empty></dd></div>
+          <div><dt>Nationality</dt><dd data-profile="nationality">Indian</dd></div>
+          <div><dt>Languages Known</dt><dd data-profile="languages">Kannada, English</dd></div>
+          <div><dt>Address / Location</dt><dd data-profile="address" data-hide-empty></dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Contact Details</h2>
+        <dl class="biodata-list">
+          <div><dt>Email</dt><dd><a data-profile-link="email"></a></dd></div>
+          <div><dt>Phone</dt><dd><a data-profile-link="phone"></a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a data-profile-link="linkedin">LinkedIn profile</a></dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <dl class="biodata-list">
+          <div><dt>Qualification</dt><dd data-profile="degree">B.E. Computer Science and Engineering</dd></div>
+          <div><dt>College</dt><dd data-profile="college"></dd></div>
+          <div><dt>University</dt><dd data-profile-university></dd></div>
+          <div><dt>Expected Graduation</dt><dd data-profile="graduationYear"></dd></div>
+        </dl>
+      </section>
+
+      <p class="biodata-note">To add or change personal details, edit the matching values in <strong>profile.js</strong>.</p>
+    </article>
+    <div class="download-area">
+      <button id="download-resume" class="btn" type="button">Print / Save Biodata as PDF</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-profile="name">Monika N</span>
+      <span>Biodata</span>
+    </div>
+  </footer>
+</body>
+</html>
